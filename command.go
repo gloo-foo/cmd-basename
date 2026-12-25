@@ -20,9 +20,8 @@ type fileName string
 //
 // Flags:
 //   - BasenameSuffix (-s): suffix to strip from the basename result
-func Basename(opts ...any) gloo.Command[[]byte, []byte] {
-	f, rest := fold(opts)
-	gloo.NewParameters[gloo.File, struct{}](rest...)
+func Basename(options ...Option) gloo.Command[[]byte, []byte] {
+	f := gloo.Configure(Settings{}, options...)
 	return patterns.Map(func(line []byte) ([]byte, error) {
 		return []byte(stripSuffix(base(filePath(line)), f.suffix)), nil
 	})

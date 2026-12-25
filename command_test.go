@@ -9,20 +9,6 @@ import (
 	command "github.com/gloo-foo/cmd-basename"
 )
 
-func TestBasename_NonOptionArgumentIsClassifiedNotFolded(t *testing.T) {
-	// A positional argument (a File-convertible string) is not one of
-	// basename's options: it must pass through the option fold untouched,
-	// leaving the suffix at its default, and the command still maps the
-	// piped stream.
-	lines, err := testable.TestLines(command.Basename("ignored.txt"), "/usr/local/bin/script.sh\n")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if len(lines) != 1 || lines[0] != "script.sh" {
-		t.Fatalf("got %q, want [script.sh]", lines)
-	}
-}
-
 func TestBasename_AbsolutePath(t *testing.T) {
 	lines, err := testable.TestLines(command.Basename(), "/usr/local/bin/script.sh\n")
 	if err != nil {

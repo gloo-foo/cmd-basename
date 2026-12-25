@@ -10,9 +10,12 @@ import (
 	command "github.com/gloo-foo/cmd-basename"
 )
 
+// Option is one setting of [Basename].
+type Option = command.Option
+
 // Basename re-exports the constructor.
-func Basename(opts ...any) gloo.Command[[]byte, []byte] {
-	return command.Basename(opts...)
+func Basename(options ...Option) gloo.Command[[]byte, []byte] {
+	return command.Basename(options...)
 }
 
 // Suffix re-exports the -s flag: a suffix to strip from the basename result.
